@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Palette */
+  --background: #F9F5F2;
+  --card: #FFFDFB;
+  --secondary: #F3EAE2;
+  --primary: #3B2A24;
+  --accent: #B08A7A;
+
+  /* Semantic Supporting Tokens */
+  --foreground: #3B2A24;
+  --primary-foreground: #FFFDFB;
+  --accent-foreground: #FFFDFB;
+  --muted: #7A655D;
+  --border: #E6DAD0;
+  --ring: #B08A7A;
+}
+
+@theme inline {
+  /* Color Tokens -> bg-*, text-*, border-* */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Font Tokens -> font-sans, font-serif, font-display */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-playfair: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--primary);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Playfair Display elements */
+  .font-logo {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .font-hero-heading {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .font-section-heading {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* Manrope elements */
+  .font-nav {
+    font-family: var(--font-sans);
+  }
+
+  .font-product-name {
+    font-family: var(--font-sans);
+  }
+
+  .font-price {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-button {
+    font-family: var(--font-sans);
+  }
+}
