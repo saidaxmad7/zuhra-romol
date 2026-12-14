@@ -11,5 +11,4 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Bosh sahifa", href: "/" },
   { label: "Romollar", href: "/#romollar" },
   { label: "Romol bokslar", href: "/#romol-bokslar" },
-  { label: "Aksiyalar", href: "/#aksiyalar" },
 ];

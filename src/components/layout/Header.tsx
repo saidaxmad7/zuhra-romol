@@ -45,10 +45,6 @@ export function Header({
     }, [pathname]);
 
     useEffect(() => {
-        setMobileMenuOpen(false);
-    }, [pathname]);
-
-    useEffect(() => {
         if (!mobileMenuOpen) return;
 
         const handleEscape = (event: KeyboardEvent) => {
@@ -79,16 +75,32 @@ export function Header({
     const handleNavClick = (href: string) => {
         setActiveHash(href.startsWith('/#') ? href : '');
         setMobileMenuOpen(false);
+
+        if (pathname === '/') {
+            if (href === '/') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            if (href.startsWith('/#')) {
+                const targetId = href.slice(2);
+                requestAnimationFrame(() => {
+                    document
+                        .getElementById(targetId)
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        }
     };
 
     return (
         <header className='sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md'>
-            <Container className='flex h-16 items-center justify-between gap-1 sm:gap-3 md:h-20'>
+            <Container className='relative z-10 flex h-16 items-center justify-between gap-1 sm:gap-3 md:h-20'>
                 <Link
                     href='/'
                     onClick={() => handleNavClick('/')}
                     aria-label='Bosh sahifa'
-                    className='group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5'
+                    className='group flex min-w-0 shrink-0 touch-manipulation items-center gap-2 sm:gap-2.5'
                 >
                     <span className='relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-primary/15 transition-transform duration-200 group-hover:scale-[1.03] sm:h-9 sm:w-9'>
                         <Image
@@ -139,30 +151,32 @@ export function Header({
                     })}
                 </nav>
 
-                <div className='flex shrink-0 items-center gap-0.5 sm:gap-1.5'>
-                    <button
-                        type='button'
+                <div className='relative z-10 flex shrink-0 items-center gap-0.5 sm:gap-1.5'>
+                    <Link
+                        href='/#romollar'
+                        onClick={() => handleNavClick('/#romollar')}
                         aria-label='Qidirish'
-                        className='inline-flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
+                        className='inline-flex h-9 w-9 touch-manipulation items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
                     >
                         <Search
                             className='h-[19px] w-[19px] sm:h-5 sm:w-5'
                             strokeWidth={1.65}
                         />
-                    </button>
+                    </Link>
 
                     <Link
                         href='/sevimlilar'
+                        onClick={() => setMobileMenuOpen(false)}
                         aria-label={`Sevimlilar (${wishlistCount} ta mahsulot)`}
-                        className='relative inline-flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
+                        className='relative inline-flex h-9 w-9 touch-manipulation items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
                     >
                         <Heart
-                            className='h-[19px] w-[19px] sm:h-5 sm:w-5'
+                            className='pointer-events-none h-[19px] w-[19px] sm:h-5 sm:w-5'
                             strokeWidth={1.65}
                         />
 
                         {wishlistCount > 0 && (
-                            <span className='font-price absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-foreground'>
+                            <span className='font-price pointer-events-none absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-foreground'>
                                 {wishlistCount}
                             </span>
                         )}
@@ -170,15 +184,16 @@ export function Header({
 
                     <Link
                         href='/savatcha'
+                        onClick={() => setMobileMenuOpen(false)}
                         aria-label={`Savatcha (${cartCount} ta mahsulot)`}
-                        className='relative inline-flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
+                        className='relative inline-flex h-9 w-9 touch-manipulation items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary sm:h-10 sm:w-10'
                     >
                         <ShoppingCart
-                            className='h-[19px] w-[19px] sm:h-5 sm:w-5'
+                            className='pointer-events-none h-[19px] w-[19px] sm:h-5 sm:w-5'
                             strokeWidth={1.65}
                         />
 
-                        <span className='font-price absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground'>
+                        <span className='font-price pointer-events-none absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground'>
                             {cartCount}
                         </span>
                     </Link>
@@ -191,29 +206,28 @@ export function Header({
                         aria-expanded={mobileMenuOpen}
                         aria-controls='mobile-navigation'
                         onClick={() => setMobileMenuOpen((prev) => !prev)}
-                        className='inline-flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary md:hidden sm:h-10 sm:w-10'
+                        className='inline-flex h-9 w-9 touch-manipulation items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary md:hidden sm:h-10 sm:w-10'
                     >
                         {mobileMenuOpen ? (
-                            <X className='h-5 w-5' strokeWidth={1.75} />
+                            <X
+                                className='pointer-events-none h-5 w-5'
+                                strokeWidth={1.75}
+                            />
                         ) : (
-                            <Menu className='h-5 w-5' strokeWidth={1.75} />
+                            <Menu
+                                className='pointer-events-none h-5 w-5'
+                                strokeWidth={1.75}
+                            />
                         )}
                     </button>
                 </div>
             </Container>
 
-            <div
-                id='mobile-navigation'
-                className={cn(
-                    'grid overflow-hidden border-t border-border/70 bg-background transition-[grid-template-rows,opacity] duration-300 md:hidden',
-                    mobileMenuOpen
-                        ? 'grid-rows-[1fr] opacity-100'
-                        : 'grid-rows-[0fr] border-transparent opacity-0',
-                )}
-                aria-hidden={!mobileMenuOpen}
-                inert={!mobileMenuOpen}
-            >
-                <div className='overflow-hidden'>
+            {mobileMenuOpen && (
+                <div
+                    id='mobile-navigation'
+                    className='border-t border-border/70 bg-background md:hidden'
+                >
                     <Container className='py-3'>
                         <nav
                             aria-label='Mobil navigatsiya'
@@ -233,7 +247,7 @@ export function Header({
                                             active ? 'page' : undefined
                                         }
                                         className={cn(
-                                            'rounded-lg px-3 py-3 text-sm transition-colors sm:text-[15px]',
+                                            'touch-manipulation rounded-lg px-3 py-3 text-sm transition-colors sm:text-[15px]',
                                             active
                                                 ? 'bg-secondary font-medium text-primary'
                                                 : 'text-primary/80 hover:bg-secondary/60 hover:text-primary',
@@ -246,7 +260,7 @@ export function Header({
                         </nav>
                     </Container>
                 </div>
-            </div>
+            )}
         </header>
     );
 }
