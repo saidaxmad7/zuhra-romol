@@ -13,6 +13,7 @@ import {
 } from 'react';
 import type { StaticImageData } from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Check, ShoppingBag, X } from 'lucide-react';
 
 export interface StoreProduct {
@@ -124,6 +125,7 @@ const wishlistStore = createStorageStore<StoreProduct>(
 );
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+    const pathname = usePathname();
     const cart = useSyncExternalStore(
         cartStore.subscribe,
         cartStore.read,
@@ -137,6 +139,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     const [toast, setToast] = useState<ToastState | null>(null);
     const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        if (!window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+    }, [pathname]);
 
     useEffect(() => {
         return () => {
